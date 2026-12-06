@@ -1,0 +1,23 @@
+{
+  "about": "Frames as the phone's LinkSessionClient (link/transport/.../session/LinkSessionClient.kt, SessionWire.kt, Forwards.kt) builds them: JCS payloads (Json.jcs), numbers as Long, in the order a phone sends them. {session} and {port} are filled by the test with the session the connector started and a dev server on 127.0.0.1.",
+  "steps": [
+    {"name": "hello answer", "source": "LinkSessionClient.onControl HELLO", "type": "data", "stream": 0, "text": "{\"ok\":true,\"re\":1}"},
+    {"name": "session.list", "source": "LinkSessionClient.list", "type": "data", "stream": 0, "text": "{\"id\":1,\"op\":\"session.list\"}"},
+    {"name": "project.list", "source": "LinkSessionClient.projects", "type": "data", "stream": 0, "text": "{\"id\":2,\"op\":\"project.list\"}"},
+    {"name": "session.start", "source": "LinkSessionClient.start, StartSpec.fields", "type": "data", "stream": 0, "text": "{\"cols\":80,\"id\":3,\"kind\":\"shell\",\"op\":\"session.start\",\"rows\":24}"},
+    {"name": "open terminal", "source": "RemoteTerminal.open, TerminalWire.open", "type": "open", "stream": 1, "text": "{\"cols\":80,\"kind\":\"terminal\",\"mode\":\"input\",\"rows\":24,\"session\":\"{session}\",\"snap\":[1]}"},
+    {"name": "input", "source": "RemoteTerminal.input, TerminalWire.input", "type": "data", "stream": 1, "hex": "026563686f20776972652d24282836202a20372929200d"},
+    {"name": "resize", "source": "RemoteTerminal.resize, TerminalWire.resize (100 x 30)", "type": "data", "stream": 1, "hex": "030064001e"},
+    {"name": "input address", "source": "RemoteTerminal.input (a dev server prints its address)", "type": "data", "stream": 1, "text": "\u0002echo http://localhost:{port}/\r"},
+    {"name": "approval.list", "source": "LinkSessionClient.approvals", "type": "data", "stream": 0, "text": "{\"id\":4,\"op\":\"approval.list\"}"},
+    {"name": "attention.fetch", "source": "LinkSessionClient.fetchAttention", "type": "data", "stream": 0, "text": "{\"id\":5,\"op\":\"attention.fetch\",\"wakeId\":\"w1\"}"},
+    {"name": "session.signal", "source": "LinkSessionClient.signal", "type": "data", "stream": 0, "text": "{\"id\":6,\"op\":\"session.signal\",\"session\":\"{session}\",\"signal\":\"INT\"}"},
+    {"name": "close terminal", "source": "RemoteTerminal.close", "type": "close", "stream": 1, "text": ""},
+    {"name": "reopen with seq", "source": "RemoteTerminal.open after a drop, TerminalWire.open with seq", "type": "open", "stream": 3, "text": "{\"cols\":80,\"kind\":\"terminal\",\"mode\":\"view\",\"rows\":24,\"seq\":0,\"session\":\"{session}\",\"snap\":[1]}"},
+    {"name": "preview.list", "source": "LinkSessionClient.previews", "type": "data", "stream": 0, "text": "{\"id\":7,\"op\":\"preview.list\"}"},
+    {"name": "forward.open", "source": "LinkSessionClient.checkForward", "type": "data", "stream": 0, "text": "{\"id\":8,\"op\":\"forward.open\",\"port\":{port}}"},
+    {"name": "open forward", "source": "LinkSessionClient.openForward, ForwardWire.open", "type": "open", "stream": 5, "text": "{\"kind\":\"forward\",\"port\":{port}}"},
+    {"name": "forward data", "source": "ForwardStream.up (the browser's request)", "type": "data", "stream": 5, "text": "GET /wire HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"},
+    {"name": "session.stop", "source": "LinkSessionClient.stop", "type": "data", "stream": 0, "text": "{\"how\":\"force\",\"id\":9,\"op\":\"session.stop\",\"session\":\"{session}\"}"}
+  ]
+}

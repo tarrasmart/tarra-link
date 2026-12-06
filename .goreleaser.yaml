@@ -1,0 +1,80 @@
+# GoReleaser v2.20.2 for tarra-link.
+#
+# Reproducible: CGO off, -trimpath, -buildvcs=false, an empty build ID, every file time set to the commit time, the
+# Go toolchain pinned by go.mod. Two builds of the same commit give the same SHA256SUMS (the `connector` workflow and
+# README "Reproducing a release" rebuild and compare).
+#
+# The release key is offline: nothing here holds a key. Snapshot builds skip signing; SHA256SUMS is
+# signed offline with ssh-keygen (the `signs` block below names the key file through TARRA_LINK_RELEASE_KEY when it
+# is used offline). Publishing is a separate step.
+version: 2
+
+project_name: tarra-link
+
+before:
+  hooks:
+    - go mod verify
+    - go test ./...
+
+snapshot:
+  version_template: '{{ index .Env "TARRA_LINK_VERSION" }}'
+
+builds:
+  - id: tarra-link
+    main: ./cmd/tarra-link
+    binary: tarra-link
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+      - -buildvcs=false
+    ldflags:
+      - -s -w -buildid=
+      - -X github.com/tarrasmart/tarra-link/internal/buildinfo.Version={{ .Version }}
+      - -X github.com/tarrasmart/tarra-link/internal/buildinfo.APIBase={{ index .Env "TARRA_LINK_API_BASE" }}
+      - -X github.com/tarrasmart/tarra-link/internal/buildinfo.GoogleClientID={{ index .Env "TARRA_LINK_GOOGLE_CLIENT_ID" }}
+      - -X github.com/tarrasmart/tarra-link/internal/buildinfo.GoogleClientSecret={{ index .Env "TARRA_LINK_GOOGLE_CLIENT_SECRET" }}
+      - -X github.com/tarrasmart/tarra-link/internal/buildinfo.GoogleDeviceClientID={{ index .Env "TARRA_LINK_GOOGLE_DEVICE_CLIENT_ID" }}
+      - -X github.com/tarrasmart/tarra-link/internal/buildinfo.GoogleDeviceClientSecret={{ index .Env "TARRA_LINK_GOOGLE_DEVICE_CLIENT_SECRET" }}
+      - -X github.com/tarrasmart/tarra-link/internal/buildinfo.FirebaseAPIKey={{ index .Env "TARRA_LINK_FIREBASE_API_KEY" }}
+      - -X github.com/tarrasmart/tarra-link/internal/buildinfo.ReleaseKeys={{ index .Env "TARRA_LINK_RELEASE_KEYS" }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: tarra-link
+    ids: [tarra-link]
+    name_template: "tarra-link_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - src: LICENSE
+        info:
+          mtime: "{{ .CommitDate }}"
+      - src: README.md
+        info:
+          mtime: "{{ .CommitDate }}"
+    builds_info:
+      mtime: "{{ .CommitDate }}"
+
+checksum:
+  name_template: SHA256SUMS
+  algorithm: sha256
+
+# SSHSIG over SHA256SUMS with the offline `ssh-ed25519` release key; runs only in an offline,
+# non-snapshot release.
+signs:
+  - id: release-key
+    artifacts: checksum
+    cmd: ssh-keygen
+    args: ["-Y", "sign", "-n", "tarra-link-release@tarrasmart.com", "-f", '{{ index .Env "TARRA_LINK_RELEASE_KEY" }}', "${artifact}"]
+    signature: "${artifact}.sig"
+
+release:
+  disable: true
+
+changelog:
+  disable: true
