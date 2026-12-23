@@ -1,0 +1,185 @@
+{
+  "description": "Link keys, IDs, codes, JCS and the signing rule. Hex for raw bytes; JSON documents as objects.",
+  "derivation": "every private value is SHA-256(\"tarra-link/vectors/v1/\" || label) cut to the length used: \"<device>/identity\" (Ed25519 seed), \"<device>/noise\" (X25519 private), \"<device>/device-id\" (16 bytes); never use them outside tests",
+  "nowMs": 1795400000000,
+  "notAfterMs": 1797992000000,
+  "devices": [
+    {
+      "label": "alice",
+      "deviceId": "6xmxk7w8mexqqdqkxq7h4e99sy",
+      "identityKey": "xs3DlKuYTsMTwuSXfnedxiEpG8rWFGTTRXLrT-ZxQ8U",
+      "noiseKey": "kEDEUb6C3Qe7Zn9XuxI7JmiLlylTHIPIK95H9m-tDkM",
+      "binding": {
+        "deviceId": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "noiseKey": "kEDEUb6C3Qe7Zn9XuxI7JmiLlylTHIPIK95H9m-tDkM",
+        "notAfter": 1797992000000,
+        "sig": "L5hRAnANdTnoU3VCJ68pOekJTpalm0VqS24dhXkCcU4t6vpcgqZIz8rfplVw1r-Den9vmnAm7-1ojNX-vDTSCg",
+        "v": 1
+      },
+      "fingerprint": "66ca f6b6 f02a 6681 43fc ceaf 14dc b945"
+    },
+    {
+      "label": "bob",
+      "deviceId": "5x69w9nt1jwt0v8h639r4m2nkw",
+      "identityKey": "tMICE--2PijvEpew6K4kd7h2PNFYuwl7WMKIlb2_Tto",
+      "noiseKey": "u2fa9Z8Nd3nvBhtrJqOwXcon66vrtGoDF97iV73AhUo",
+      "binding": {
+        "deviceId": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "noiseKey": "u2fa9Z8Nd3nvBhtrJqOwXcon66vrtGoDF97iV73AhUo",
+        "notAfter": 1797992000000,
+        "sig": "PhIoEAnnf10CQsFsX-DBAmDcMZFido0M3tQfRY4zpMRkA78BvZY9GdOb1lA7Gp0AjwJsULRjwXZ1_5sMLbxXDA",
+        "v": 1
+      },
+      "fingerprint": "7764 e00d 2deb 4e05 5e56 b02d 31ac 057f"
+    }
+  ],
+  "ids": [
+    {
+      "hex": "00000000000000000000000000000000",
+      "text": "00000000000000000000000000"
+    },
+    {
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "text": "7zzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    {
+      "hex": "d2ccca60e855366018f4d1d8ef5437bf",
+      "text": "6jsk561t2n6sg1hx6hv3qn8dxz"
+    }
+  ],
+  "codes": [
+    {
+      "hex": "8c0b217d9f79f98e25e8",
+      "text": "HG5J-2ZCZ-F7WR-W9F8"
+    },
+    {
+      "hex": "f077bb65636e504daa199a5ef70ddb",
+      "text": "Y1VV-PSB3-DS84-VAGS-K9FF-E3EV"
+    }
+  ],
+  "jcs": [
+    {
+      "input": "{\"b\":2,\"a\":1,\"c\":{\"z\":[true,false,null],\"y\":\"x\"}}",
+      "canonical": "{\"a\":1,\"b\":2,\"c\":{\"y\":\"x\",\"z\":[true,false,null]}}"
+    },
+    {
+      "input": "{\"€\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"😀\":\"Emoji: Grinning Face\",\"\\u0080\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\"}",
+      "canonical": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}"
+    },
+    {
+      "input": "{\"s\":\"quote \\\" backslash \\\\ slash \\/ tab \\t nl \\n bell \\u0007 del \\u007f é \u2028\"}",
+      "canonical": "{\"s\":\"quote \\\" backslash \\\\ slash / tab \\t nl \\n bell \\u0007 del  é \u2028\"}"
+    },
+    {
+      "input": "[ -9007199254740991 , 0 , 9007199254740991 , \"\" , {} , [] ]",
+      "canonical": "[-9007199254740991,0,9007199254740991,\"\",{},[]]"
+    }
+  ],
+  "jcsInvalid": [
+    "{\"a\":1,\"a\":2}",
+    "{\"a\":1.5}",
+    "{\"a\":1e3}",
+    "{\"a\":01}",
+    "{\"a\":-0}",
+    "{\"a\":9007199254740992}",
+    "{\"a\":\"\\ud800\"}",
+    "{\"a\":\"\\udc00\\ud800\"}",
+    "{\"a\":1} x",
+    "{\"a\":\"tab\tinside\"}",
+    "{'a':1}"
+  ],
+  "recovery": {
+    "codeLabel": "recovery",
+    "code": "Y1VV-PSB3-DS84-VAGS-K9FF-E3EV",
+    "publicKey": "s2YtXE8f-kidKkhe_NLZES76LSNpXBeInmyQE8d8EMU"
+  },
+  "signedDoc": {
+    "signer": "alice",
+    "context": "tarra-link/grant/v1",
+    "doc": {
+      "createdAt": 1795400000000,
+      "expiresAt": 1795403600000,
+      "recipient": {
+        "accountId": "0t6wzk20amc7j03vs589n4f4fz",
+        "deviceId": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "identityKey": "tMICE--2PijvEpew6K4kd7h2PNFYuwl7WMKIlb2_Tto"
+      },
+      "role": "view",
+      "scope": {
+        "id": "16mp327wx0zn807k7mspr9f1w4",
+        "type": "session"
+      },
+      "shareId": "5gv4506f2bjref8vjfkx8sb4km",
+      "sig": "XVm_x2wF6lKp632EtH4-VXTr_2qzBQySFeoFZF7YQ_Qteh_WEndjP_DpSNjWBixAI2Nx_XUgX-Na14TEIb9bBA",
+      "v": 1
+    },
+    "message": "74617272612d6c696e6b2f6772616e742f7631007b22637265617465644174223a313739353430303030303030302c22657870697265734174223a313739353430333630303030302c22726563697069656e74223a7b226163636f756e744964223a22307436777a6b3230616d63376a303376733538396e346634667a222c226465766963654964223a223578363977396e74316a77743076386836333972346d326e6b77222c226964656e746974794b6579223a22744d4943452d2d3250696a7645706577364b346b64376832504e465975776c37574d4b496c62325f54746f227d2c22726f6c65223a2276696577222c2273636f7065223a7b226964223a2231366d703332377778307a6e3830376b376d7370723966317734222c2274797065223a2273657373696f6e227d2c2273686172654964223a22356776343530366632626a72656638766a666b78387362346b6d222c2276223a317d"
+  },
+  "badBindings": [
+    {
+      "name": "valid",
+      "device": "bob",
+      "binding": {
+        "deviceId": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "noiseKey": "u2fa9Z8Nd3nvBhtrJqOwXcon66vrtGoDF97iV73AhUo",
+        "notAfter": 1797992000000,
+        "sig": "PhIoEAnnf10CQsFsX-DBAmDcMZFido0M3tQfRY4zpMRkA78BvZY9GdOb1lA7Gp0AjwJsULRjwXZ1_5sMLbxXDA",
+        "v": 1
+      },
+      "nowMs": 1795400000000,
+      "error": ""
+    },
+    {
+      "name": "tampered",
+      "device": "bob",
+      "binding": {
+        "deviceId": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "noiseKey": "u2fa9Z8Nd3nvBhtrJqOwXcon66vrtGoDF97iV73AhUo",
+        "notAfter": 1797992000001,
+        "sig": "PhIoEAnnf10CQsFsX-DBAmDcMZFido0M3tQfRY4zpMRkA78BvZY9GdOb1lA7Gp0AjwJsULRjwXZ1_5sMLbxXDA",
+        "v": 1
+      },
+      "nowMs": 1795400000000,
+      "error": "bad_signature"
+    },
+    {
+      "name": "other-identity",
+      "device": "bob",
+      "binding": {
+        "deviceId": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "noiseKey": "u2fa9Z8Nd3nvBhtrJqOwXcon66vrtGoDF97iV73AhUo",
+        "notAfter": 1797992000000,
+        "sig": "rrp6qfSlwEZEJO70aU1D9gMLEdMf87IhW3GgFDLiL9-nkiUNNdk1lUdHzz4aphqcUHF3PfuE4dYWtHNj1pWVBg",
+        "v": 1
+      },
+      "nowMs": 1795400000000,
+      "error": "bad_signature"
+    },
+    {
+      "name": "other-device",
+      "device": "alice",
+      "binding": {
+        "deviceId": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "noiseKey": "u2fa9Z8Nd3nvBhtrJqOwXcon66vrtGoDF97iV73AhUo",
+        "notAfter": 1797992000000,
+        "sig": "PhIoEAnnf10CQsFsX-DBAmDcMZFido0M3tQfRY4zpMRkA78BvZY9GdOb1lA7Gp0AjwJsULRjwXZ1_5sMLbxXDA",
+        "v": 1
+      },
+      "nowMs": 1795400000000,
+      "error": "verify_failed"
+    },
+    {
+      "name": "expired",
+      "device": "bob",
+      "binding": {
+        "deviceId": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "noiseKey": "u2fa9Z8Nd3nvBhtrJqOwXcon66vrtGoDF97iV73AhUo",
+        "notAfter": 1797992000000,
+        "sig": "PhIoEAnnf10CQsFsX-DBAmDcMZFido0M3tQfRY4zpMRkA78BvZY9GdOb1lA7Gp0AjwJsULRjwXZ1_5sMLbxXDA",
+        "v": 1
+      },
+      "nowMs": 1797992000001,
+      "error": "expired"
+    }
+  ]
+}

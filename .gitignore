@@ -1,0 +1,2 @@
+# Written by `go run ./tools/notices` before each release build.
+/THIRD_PARTY_NOTICES.txt

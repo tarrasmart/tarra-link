@@ -1,0 +1,241 @@
+{
+  "description": "Signalling envelopes from Go: HPKE base mode X25519/HKDF-SHA256/ChaCha20-Poly1305 to the receiver's Noise key with info = \"tarra-link/envelope/v1\" || 0x00 || JCS(header) and no associated data, then Ed25519 by the sender, context tarra-link/envelope/v1. Each case: deliver `deliveries` times to `receiver`, which knows the identity keys of `known`; the last delivery gives `error`.",
+  "envelopes": [
+    {
+      "name": "offer",
+      "sender": "alice",
+      "receiver": "bob",
+      "plaintext": "{\"caps\":{\"relay\":true,\"turn\":false},\"candidates\":[\"candidate:1 1 udp 2122260223 192.168.1.20 50000 typ host\"],\"sdp\":\"v=0\\r\\na=fingerprint:sha-256 AB:CD\\r\\n\",\"session\":\"1rh89rxcjdckkb5akcvy2vnsak\"}",
+      "info": "74617272612d6c696e6b2f656e76656c6f70652f7631007b2266726f6d223a2236786d786b3777386d6578717164716b78713768346539397379222c226b696e64223a226f66666572222c226e6f6e6365223a22745552765467365f6f517430445169664b4d706e4e51222c22726f6f6d223a226163636f756e743a356b387177716b39346e79766274707773356530396878637274222c22746f223a223578363977396e74316a77743076386836333972346d326e6b77222c227473223a313739353430303030303030302c2276223a317d",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "bkGj_yhWUdeyBj_fXZXS9cnHLE5Rl9p7SHmJ1Jc4KTglXrF0O5cd2bQbZpnUFTS6u-fBjvKuEFWB9EF4BX0aCQ",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      }
+    },
+    {
+      "name": "noise",
+      "sender": "alice",
+      "receiver": "bob",
+      "plaintext": "{\"msg\":\"d_f_gMeIfmBqQ2q6A49RhtIVydSGQ4eDLNv_8OLVDik\"}",
+      "info": "74617272612d6c696e6b2f656e76656c6f70652f7631007b2266726f6d223a2236786d786b3777386d6578717164716b78713768346539397379222c226b696e64223a226e6f697365222c226e6f6e6365223a22346236426c7144693678304d5f785545465f76455977222c22726f6f6d223a226163636f756e743a356b387177716b39346e79766274707773356530396878637274222c22746f223a223578363977396e74316a77743076386836333972346d326e6b77222c227473223a313739353430303030303030302c2276223a317d",
+      "envelope": {
+        "ct": "vb7zXWLmbGQTRnRy8UHMaSEBy7hA3P4Ck5i-wO137Y__gZVkiVVr8BUvb0exV-CMltb1qeTPlTuJtA6IAuI9YOqhkHYe",
+        "enc": "sB88PcdYSELPrr5MxfKnMmUcSuYEPrrDGnqgri_RbQI",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "noise",
+        "nonce": "4b6BlqDi6x0M_xUEF_vEYw",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "vQ0JlnkvBOsZRYdJ8pVkQcQ5Zen1lNislpZGSwlvxqfwlbMhzKMK7szDZAWSf5J6V4wB75T8BPOaYAVmbqLKBg",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "valid",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "bkGj_yhWUdeyBj_fXZXS9cnHLE5Rl9p7SHmJ1Jc4KTglXrF0O5cd2bQbZpnUFTS6u-fBjvKuEFWB9EF4BX0aCQ",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      },
+      "receiver": "bob",
+      "known": [
+        "alice"
+      ],
+      "nowMs": 1795400001000,
+      "deliveries": 1,
+      "error": ""
+    },
+    {
+      "name": "replayed",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "bkGj_yhWUdeyBj_fXZXS9cnHLE5Rl9p7SHmJ1Jc4KTglXrF0O5cd2bQbZpnUFTS6u-fBjvKuEFWB9EF4BX0aCQ",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      },
+      "receiver": "bob",
+      "known": [
+        "alice"
+      ],
+      "nowMs": 1795400001000,
+      "deliveries": 2,
+      "error": "replay"
+    },
+    {
+      "name": "stale",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "bkGj_yhWUdeyBj_fXZXS9cnHLE5Rl9p7SHmJ1Jc4KTglXrF0O5cd2bQbZpnUFTS6u-fBjvKuEFWB9EF4BX0aCQ",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      },
+      "receiver": "bob",
+      "known": [
+        "alice"
+      ],
+      "nowMs": 1795400120001,
+      "deliveries": 1,
+      "error": "stale"
+    },
+    {
+      "name": "early",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "bkGj_yhWUdeyBj_fXZXS9cnHLE5Rl9p7SHmJ1Jc4KTglXrF0O5cd2bQbZpnUFTS6u-fBjvKuEFWB9EF4BX0aCQ",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      },
+      "receiver": "bob",
+      "known": [
+        "alice"
+      ],
+      "nowMs": 1795399879999,
+      "deliveries": 1,
+      "error": "stale"
+    },
+    {
+      "name": "other-receiver",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "bkGj_yhWUdeyBj_fXZXS9cnHLE5Rl9p7SHmJ1Jc4KTglXrF0O5cd2bQbZpnUFTS6u-fBjvKuEFWB9EF4BX0aCQ",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      },
+      "receiver": "carol",
+      "known": [
+        "alice"
+      ],
+      "nowMs": 1795400001000,
+      "deliveries": 1,
+      "error": "not_for_me"
+    },
+    {
+      "name": "unknown-sender",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "bkGj_yhWUdeyBj_fXZXS9cnHLE5Rl9p7SHmJ1Jc4KTglXrF0O5cd2bQbZpnUFTS6u-fBjvKuEFWB9EF4BX0aCQ",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      },
+      "receiver": "bob",
+      "known": [],
+      "nowMs": 1795400001000,
+      "deliveries": 1,
+      "error": "not_listed"
+    },
+    {
+      "name": "tampered-ciphertext",
+      "envelope": {
+        "ct": "8NKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "bkGj_yhWUdeyBj_fXZXS9cnHLE5Rl9p7SHmJ1Jc4KTglXrF0O5cd2bQbZpnUFTS6u-fBjvKuEFWB9EF4BX0aCQ",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      },
+      "receiver": "bob",
+      "known": [
+        "alice"
+      ],
+      "nowMs": 1795400001000,
+      "deliveries": 1,
+      "error": "bad_signature"
+    },
+    {
+      "name": "header-moved",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:0t6wzk20amc7j03vs589n4f4fz",
+        "sig": "hlN76-lb5k0RhjwBzZ-r8nq6pacbza_ChVUoMl7B0HgB26ivfkVgmY-hl9qqtSWIJEr5mWA50fcbUjsessQeAA",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 1
+      },
+      "receiver": "bob",
+      "known": [
+        "alice"
+      ],
+      "nowMs": 1795400001000,
+      "deliveries": 1,
+      "error": "decrypt_failed"
+    },
+    {
+      "name": "newer-format",
+      "envelope": {
+        "ct": "8dKNoN1dd4Jfzj7bYg17B2uEq3A7f8ck-LPOePGUUeOkdzvYfbI87hi4gNkGzhzLD1EdidtDDCFvYYGjKMrUNvr47BmzqfAKOV3bc-xamRpqbulW7yNI1oG7w-TB7C_k1wdNpZM-vd9qrGBvME9GsytBVhfeHG08WpwE7UGz6gtKGfhhWUCFix4N7cRufRxe1CsWWn8kcxQM63Ehgs7VVfpGhD9Hu2WB3PSnbTTK40zefcOxL-OcEz2IBBqOKyB4jhXhqtVxAiQjSnjKMtXpT0pFayY",
+        "enc": "KpK3NE4RLLvCwWdLQTpaNTmal44Uq8QN_Ta0r_viQmQ",
+        "from": "6xmxk7w8mexqqdqkxq7h4e99sy",
+        "kind": "offer",
+        "nonce": "tURvTg6_oQt0DQifKMpnNQ",
+        "room": "account:5k8qwqk94nyvbtpws5e09hxcrt",
+        "sig": "UP8VR-_KiktdPm2RUnrbUM928q_AYYi7HXUB4XUTLh85uKURaxhxa7n-wGRh9dn-q-vFr7ysQpqyAQR9FqnXDg",
+        "to": "5x69w9nt1jwt0v8h639r4m2nkw",
+        "ts": 1795400000000,
+        "v": 2
+      },
+      "receiver": "bob",
+      "known": [
+        "alice"
+      ],
+      "nowMs": 1795400001000,
+      "deliveries": 1,
+      "error": "version_unsupported"
+    }
+  ]
+}
